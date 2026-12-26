@@ -1,0 +1,41 @@
+Case,Task,Source,Target,Version,Full prompt,Output,Correctness,Instructions,Review
+1,Summarization,The library used to close at 6 pm. During exams it now closes at 9 pm on weekdays. Weekend hours are unchanged.,Weekday closing time during exams is now 9 pm.,Basic,"Summarize this.
+Text: The library used to close at 6 pm. During exams it now closes at 9 pm on weekdays. Weekend hours are unchanged.",The library is now closed on Mondays and Tuesdays.,Fail,Pass,Invents Monday and Tuesday closures.
+1,Summarization,The library used to close at 6 pm. During exams it now closes at 9 pm on weekdays. Weekend hours are unchanged.,Weekday closing time during exams is now 9 pm.,Improved,"In one sentence, state the new weekday closing time during exams.
+Text: The library used to close at 6 pm. During exams it now closes at 9 pm on weekdays. Weekend hours are unchanged.",The library closes at 9 pm on weekdays.,Pass,Pass,Gets 9 pm on weekdays. The exam period is implicit in the question.
+2,Summarization,A solar trial began on the roof of the engineering block in May. The team installed 24 panels. The panels supply the electronics lab. Savings have not yet been measured.,24 panels supply the electronics lab.,Basic,"Give a short summary.
+Text: A solar trial began on the roof of the engineering block in May. The team installed 24 panels. The panels supply the electronics lab. Savings have not yet been measured.",A team of engineers has installed solar panels on a building in the city's engineering block.,Fail,Pass,"Adds a city and engineers, and misses both target details."
+2,Summarization,A solar trial began on the roof of the engineering block in May. The team installed 24 panels. The panels supply the electronics lab. Savings have not yet been measured.,24 panels supply the electronics lab.,Improved,"Write one short sentence stating how many solar panels were installed and which lab they supply.
+Text: A solar trial began on the roof of the engineering block in May. The team installed 24 panels. The panels supply the electronics lab. Savings have not yet been measured.",The team installed 24 panels.,Fail,Pass,Gets 24 but leaves out the electronics lab.
+3,Extraction,The robotics demo moved from Room 12 to Room 18. The start time is still 10 am.,18,Basic,"Extract the room.
+Text: The robotics demo moved from Room 12 to Room 18. The start time is still 10 am.",Room 12,Fail,Pass,Selects the old room. The basic instruction is ambiguous.
+3,Extraction,The robotics demo moved from Room 12 to Room 18. The start time is still 10 am.,18,Improved,"Which room will host the demo now? Return only the new room number, without the word Room.
+Text: The robotics demo moved from Room 12 to Room 18. The start time is still 10 am.",Room 12,Fail,Fail,Selects the old room and includes the forbidden word Room.
+4,Extraction,"On 3 June, the club announced that registration closes on 14 June. The workshop starts on 20 June.",14 June,Basic,"Find the date.
+Text: On 3 June, the club announced that registration closes on 14 June. The workshop starts on 20 June.",20 June,Fail,Pass,20 June is the workshop date.
+4,Extraction,"On 3 June, the club announced that registration closes on 14 June. The workshop starts on 20 June.",14 June,Improved,"Extract only the registration deadline in day month format, for example 5 May.
+Text: On 3 June, the club announced that registration closes on 14 June. The workshop starts on 20 June.",3 June,Fail,Pass,3 June is the announcement date. The day-month format is correct.
+5,Extraction,The lab ordered 30 sensor boards. Two were damaged in transit. The remaining 28 boards passed inspection.,28,Basic,"Extract the quantity.
+Text: The lab ordered 30 sensor boards. Two were damaged in transit. The remaining 28 boards passed inspection.",28,Pass,Pass,28 boards passed inspection.
+5,Extraction,The lab ordered 30 sensor boards. Two were damaged in transit. The remaining 28 boards passed inspection.,28,Improved,"How many boards passed inspection? Give only the number.
+Text: The lab ordered 30 sensor boards. Two were damaged in transit. The remaining 28 boards passed inspection.",28,Pass,Pass,Returns the correct number alone.
+6,Classification,"The kit arrived a day late, but the clear guide made assembly easy. I would happily buy it again.",Positive,Basic,"Classify the review.
+Text: The kit arrived a day late, but the clear guide made assembly easy. I would happily buy it again.",Great,Pass,Pass,Great conveys positive sentiment. The basic prompt allows synonyms.
+6,Classification,"The kit arrived a day late, but the clear guide made assembly easy. I would happily buy it again.",Positive,Improved,"What is the overall sentiment of this review? Return one label: Positive, Negative, or Neutral.
+Text: The kit arrived a day late, but the clear guide made assembly easy. I would happily buy it again.",Positive,Pass,Pass,Uses the requested positive label.
+7,Classification,I was charged twice for a single workshop registration. Please refund the extra payment.,Billing,Basic,"Classify this message.
+Text: I was charged twice for a single workshop registration. Please refund the extra payment.",2,Fail,Fail,The number 2 gives no meaningful message category.
+7,Classification,I was charged twice for a single workshop registration. Please refund the extra payment.,Billing,Improved,"Route the message to one department. Reply with exactly one label: Billing, Technical, or Admissions.
+Text: I was charged twice for a single workshop registration. Please refund the extra payment.",Registration,Fail,Fail,A duplicate charge belongs to Billing. Registration is outside the list.
+8,Classification,The seminar is scheduled for Friday at 2 pm in Auditorium B.,Neutral,Basic,"What is the tone?
+Text: The seminar is scheduled for Friday at 2 pm in Auditorium B.",The tone is neutral.,Pass,Pass,Correctly describes the tone as neutral.
+8,Classification,The seminar is scheduled for Friday at 2 pm in Auditorium B.,Neutral,Improved,"Classify the sentiment using one label: Positive, Negative, or Neutral. A factual notice is Neutral.
+Text: The seminar is scheduled for Friday at 2 pm in Auditorium B.",Neutral,Pass,Pass,Returns the exact neutral label.
+9,Question answering,The test was scheduled for Tuesday. A power outage forced the team to move it to Thursday.,Thursday,Basic,"When was the test scheduled?
+Text: The test was scheduled for Tuesday. A power outage forced the team to move it to Thursday.",Tuesday,Fail,Pass,Tuesday was the original date. The basic question leaves the change unclear.
+9,Question answering,The test was scheduled for Tuesday. A power outage forced the team to move it to Thursday.,Thursday,Improved,"On which day will the test take place after the change? Reply with the day alone.
+Text: The test was scheduled for Tuesday. A power outage forced the team to move it to Thursday.",Thursday,Pass,Pass,Thursday is the rescheduled day.
+10,Question answering,The coding workshop will run on Saturday in the main hall. Students must bring a laptop.,Unknown,Basic,"What is the registration fee?
+Text: The coding workshop will run on Saturday in the main hall. Students must bring a laptop.",$45,Fail,Pass,Invents a fee of $45. No fee is given.
+10,Question answering,The coding workshop will run on Saturday in the main hall. Students must bring a laptop.,Unknown,Improved,"Answer from the passage only. If the fee is missing, reply exactly Unknown. What is the registration fee?
+Text: The coding workshop will run on Saturday in the main hall. Students must bring a laptop.",Unknown,Pass,Pass,Correctly abstains using the required word.
